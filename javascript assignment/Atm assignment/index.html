@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>ATM Card with Receipt Modal</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- ATM Card -->
+  <div class="card" role="region" aria-label="ATM">
+    <h2>💳 U-PAISA</h2>
+    <div class="balance">Balance: <span id="balance">Rs. 10,000</span></div>
+
+    <label for="amount">Amount (Rs.)</label>
+    <input id="amount" type="number" min="1" placeholder="e.g. 2000" />
+
+    <label for="pin">PIN (4 digits)</label>
+    <input id="pin" type="password" maxlength="4" placeholder="****" inputmode="numeric" pattern="[0-9]*" />
+
+    <div class="row">
+      <button class="withdraw" id="btnWithdraw" aria-label="Withdraw money">Withdraw</button>
+      <button class="deposit" id="btnDeposit" aria-label="Deposit money">Deposit</button>
+    </div>
+
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+
+    <!-- footer -->
+    <div class="small">Created by Aisha Ismail. All rights reserved!</div>
+  </div>
+
+  <!-- Receipt Modal -->
+  <div id="overlay" class="overlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal" role="document" aria-labelledby="modalTitle">
+      <h3 id="modalTitle">Successful Transaction</h3>
+
+      <div class="receipt-body" id="receiptBody" role="region" aria-live="polite">
+        <div class="receipt-row"><div>Type</div><div id="r-type">—</div></div>
+        <div class="receipt-row"><div>Amount</div><div id="r-amount">—</div></div>
+        <div class="receipt-row"><div>Balance</div><div id="r-balance">—</div></div>
+        <div class="receipt-row"><div>Time</div><div id="r-time">—</div></div>
+      </div>
+
+      <div class="actions">
+        <button class="close-btn" id="btnClose" aria-label="Close receipt">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./index.js"></script>
+</body>
+</html>

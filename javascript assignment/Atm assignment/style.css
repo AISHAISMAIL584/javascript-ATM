@@ -1,0 +1,90 @@
+ /* ---------- base ---------- */
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+    html,body{height:100%;background:#0A2647;overflow:hidden;color:#fff}
+    /* ---------- card ---------- */
+    .card{
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color:#fff;
+      padding:20px 24px;
+      border-radius:14px;
+      width:340px;
+      box-shadow:0 10px 40px rgba(2,6,23,0.6);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    h2{text-align:center;margin-bottom:10px;font-size:20px;letter-spacing:0.6px}
+    .balance{font-weight:700;text-align:center;margin-bottom:14px;font-size:16px}
+    label{font-size:13px;display:block;margin-top:6px;color:rgba(255,255,255,0.9)}
+    input{
+      width:100%;padding:10px;margin-top:6px;
+      border:0;border-radius:8px;
+      background:rgba(255,255,255,0.06);
+      color:#fff;font-size:14px;
+      outline:none;
+      border:1px solid rgba(255,255,255,0.04);
+    }
+    input::placeholder{color:rgba(255,255,255,0.6)}
+    .row{display:flex;gap:10px;margin-top:12px}
+    button{
+      flex:1;padding:10px;border:0;border-radius:8px;font-weight:700;cursor:pointer;transition:all .16s ease;
+      box-shadow:0 6px 18px rgba(2,6,23,0.35);
+    }
+    .withdraw{background:#144272;color:#fff}
+    .withdraw:hover{background:#dc2626}
+    .deposit{background:#10b981;color:#fff}
+    .deposit:hover{background:#059669}
+    button:active{transform:translateY(1px) scale(0.995)}
+    .msg{font-size:13px;text-align:center;margin-top:10px;min-height:20px}
+    .small{font-size:12px;text-align:center;margin-top:8px;color:rgba(255,255,255,0.7)}
+    /* ---------- modal overlay & content (dark glass blur) ---------- */
+    .overlay{
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(4,8,20,0.55);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      z-index:1000;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+    .overlay.show{display:flex}
+    .modal{
+      width:360px;
+      max-width:95%;
+      background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border-radius:12px;
+      padding:18px;
+      border:1px solid rgba(255,255,255,0.08);
+      box-shadow:0 10px 50px rgba(2,6,23,0.6);
+      transform:translateY(10px) scale(.98);
+      opacity:0;
+      transition:all .18s ease;
+    }
+    .overlay.show .modal{transform:translateY(0) scale(1); opacity:1}
+    .modal h3{margin:0 0 10px;font-size:16px;text-align:center}
+    .receipt-body{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:12px;border-radius:8px;border:1px dashed rgba(255,255,255,0.04);font-size:13px;
+      color:rgba(255,255,255,0.92);
+    }
+    .receipt-row{display:flex;justify-content:space-between;padding:6px 0}
+    .receipt-row + .receipt-row{border-top:1px dashed rgba(255,255,255,0.03)}
+    .modal .actions{display:flex;gap:10px;margin-top:12px}
+    .close-btn, .print-btn{
+      flex:1;padding:9px;border-radius:8px;border:0;font-weight:700;cursor:pointer;
+      background:rgba(255,255,255,0.04);color:#fff;
+    }
+    .print-btn{background:linear-gradient(90deg,#10b981,#06b6d4)}
+    .close-btn:hover{transform:translateY(1px)}
+    /* small responsive tweaks */
+    @media (max-width:420px){
+      .card{width:92%}
+      .modal{width:92%}
+    }
